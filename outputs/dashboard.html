@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SME Banking Risk & Compliance Analytics</title>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #dbe3ef;
+      --navy: #111827;
+      --blue: #2563eb;
+      --teal: #0f766e;
+      --amber: #d97706;
+      --red: #dc2626;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .hero {
+      background: linear-gradient(135deg, #111827 0%, #1e3a5f 58%, #0f766e 100%);
+      color: white;
+      padding: 28px 34px 26px;
+    }
+    .hero-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #bfdbfe;
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: 0;
+    }
+    .hero p {
+      max-width: 880px;
+      margin: 0;
+      color: #e2e8f0;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+    .run-tag {
+      flex: 0 0 auto;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #dbeafe;
+      font-size: 12px;
+      background: rgba(255,255,255,0.08);
+    }
+    main {
+      padding: 22px 34px 40px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .metric, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+    .metric {
+      padding: 14px;
+      min-height: 108px;
+    }
+    .metric-label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .metric-value {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .metric-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .panel {
+      padding: 16px;
+      overflow: hidden;
+    }
+    .wide {
+      min-height: 300px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+    }
+    .section-head p, .case-card span, .mini-label {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+    }
+    .numeric {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 58px;
+      gap: 9px;
+      align-items: center;
+      margin: 10px 0;
+      font-size: 12px;
+    }
+    .bar-track {
+      height: 13px;
+      background: #e5eaf2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      border-radius: 999px;
+    }
+    .bar-value {
+      color: var(--muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .line-chart {
+      display: block;
+      width: 100%;
+      height: 238px;
+    }
+    .axis {
+      stroke: #cbd5e1;
+      stroke-width: 1;
+    }
+    .area {
+      fill: rgba(37, 99, 235, 0.12);
+    }
+    .line {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 3;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    circle {
+      fill: white;
+      stroke: var(--blue);
+      stroke-width: 2;
+    }
+    .donut-wrap {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .donut {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+    .donut-hole {
+      width: 82px;
+      height: 82px;
+      background: white;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .donut-hole strong {
+      font-size: 22px;
+    }
+    .donut-hole span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .legend div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 9px 0;
+      color: #334155;
+      font-size: 13px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 7px;
+    }
+    .red { background: var(--red); }
+    .amber { background: var(--amber); }
+    .teal { background: var(--teal); }
+    .case-list {
+      display: grid;
+      gap: 10px;
+    }
+    .case-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fbfdff;
+    }
+    .case-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .risk-meter {
+      height: 8px;
+      border-radius: 999px;
+      background: #e5eaf2;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .risk-meter div {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber), var(--red));
+      border-radius: 999px;
+    }
+    .case-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .badge-high-priority, .badge-high {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .badge-medium-priority, .badge-medium {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .badge-low-priority, .badge-low {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .badge-amount_outlier {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+    .badge-frequency_spike {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+    .badge-counterparty_concentration {
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+    .badge-repeated_failed_payments {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .badge-dormant_to_active {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .matrix th, .matrix td {
+      text-align: center;
+    }
+    .matrix th:first-child {
+      text-align: left;
+    }
+    .matrix-cell {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .full {
+      margin-top: 16px;
+    }
+    @media (max-width: 1100px) {
+      .metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .layout, .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 720px) {
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+      main, .hero {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .hero-row, .donut-wrap {
+        display: block;
+      }
+      .run-tag {
+        margin-top: 14px;
+      }
+      .bar-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-row">
+      <div>
+        <div class="eyebrow">Risk & Compliance Analytics Cockpit</div>
+        <h1>SME Banking Investigation Dashboard</h1>
+        <p>Operational view for identifying unusual SME transaction behavior, prioritizing enhanced reviews, and explaining alert logic to non-technical compliance users.</p>
+      </div>
+      <div class="run-tag">Synthetic portfolio<br>Run generated: 2026-06-04 20:39</div>
+    </div>
+  </header>
+  <main>
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">SME customers</div><div class="metric-value">120</div><div class="metric-note">Synthetic portfolio</div></div>
+      <div class="metric"><div class="metric-label">Transactions analyzed</div><div class="metric-value">4,052</div><div class="metric-note">Customer/account/payment level</div></div>
+      <div class="metric"><div class="metric-label">Outbound volume</div><div class="metric-value">EUR 4,511,380</div><div class="metric-note">Completed outbound payments</div></div>
+      <div class="metric"><div class="metric-label">Alerts generated</div><div class="metric-value">28</div><div class="metric-note">5 rule families</div></div>
+      <div class="metric"><div class="metric-label">Customers with alerts</div><div class="metric-value">20</div><div class="metric-note">16.7% of portfolio</div></div>
+      <div class="metric"><div class="metric-label">Medium+ cases</div><div class="metric-value">5</div><div class="metric-note">Prioritized queue</div></div>
+    </div>
+
+    <div class="layout">
+      
+    <section class="panel wide">
+      <div class="section-head">
+        <div>
+          <h2>Alert Timeline</h2>
+          <p>Daily volume of generated investigation alerts</p>
+        </div>
+        <span class="mini-label">2025-01-09 to 2025-04-30</span>
+      </div>
+      <svg class="line-chart" viewBox="0 0 720 220" role="img" aria-label="Alert timeline">
+        <line x1="44" y1="192" x2="676" y2="192" class="axis" />
+        <line x1="44" y1="28" x2="44" y2="192" class="axis" />
+        <polygon points="44,192 44.0,151.0 74.1,151.0 104.2,151.0 134.3,151.0 164.4,151.0 194.5,110.0 224.6,151.0 254.7,151.0 284.8,110.0 314.9,151.0 345.0,151.0 375.0,151.0 405.1,151.0 435.2,151.0 465.3,151.0 495.4,151.0 525.5,151.0 555.6,110.0 585.7,151.0 615.8,151.0 645.9,151.0 676.0,28.0 676,192" class="area"></polygon>
+        <polyline points="44.0,151.0 74.1,151.0 104.2,151.0 134.3,151.0 164.4,151.0 194.5,110.0 224.6,151.0 254.7,151.0 284.8,110.0 314.9,151.0 345.0,151.0 375.0,151.0 405.1,151.0 435.2,151.0 465.3,151.0 495.4,151.0 525.5,151.0 555.6,110.0 585.7,151.0 615.8,151.0 645.9,151.0 676.0,28.0" class="line"></polyline>
+        <circle cx="44.0" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="74.1" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="104.2" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="134.3" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="164.4" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="194.5" cy="110.0" r="4"><title>2 alerts</title></circle><circle cx="224.6" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="254.7" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="284.8" cy="110.0" r="4"><title>2 alerts</title></circle><circle cx="314.9" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="345.0" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="375.0" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="405.1" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="435.2" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="465.3" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="495.4" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="525.5" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="555.6" cy="110.0" r="4"><title>2 alerts</title></circle><circle cx="585.7" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="615.8" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="645.9" cy="151.0" r="4"><title>1 alerts</title></circle><circle cx="676.0" cy="28.0" r="4"><title>4 alerts</title></circle>
+      </svg>
+    </section>
+    
+      
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Investigation Queue</h2>
+          <p>Top customers ranked by total risk score</p>
+        </div>
+      </div>
+      <div class="case-list">
+            <article class="case-card">
+              <div class="case-top">
+                <div>
+                  <h3>SME 0088 SAS</h3>
+                  <span>C0088 - E-commerce - IT</span>
+                </div>
+                <span class="badge badge-medium-priority">Medium priority</span>
+              </div>
+              <div class="risk-meter"><div style="width:83%"></div></div>
+              <div class="case-meta">
+                <span>Score <strong>50</strong></span>
+                <span>Alerts <strong>2</strong></span>
+                <span>amount_outlier</span>
+              </div>
+            </article>
+            
+            <article class="case-card">
+              <div class="case-top">
+                <div>
+                  <h3>SME 0018 SAS</h3>
+                  <span>C0018 - Retail - BE</span>
+                </div>
+                <span class="badge badge-medium-priority">Medium priority</span>
+              </div>
+              <div class="risk-meter"><div style="width:75%"></div></div>
+              <div class="case-meta">
+                <span>Score <strong>45</strong></span>
+                <span>Alerts <strong>3</strong></span>
+                <span>repeated_failed_payments</span>
+              </div>
+            </article>
+            
+            <article class="case-card">
+              <div class="case-top">
+                <div>
+                  <h3>SME 0055 SAS</h3>
+                  <span>C0055 - Construction - PT</span>
+                </div>
+                <span class="badge badge-medium-priority">Medium priority</span>
+              </div>
+              <div class="risk-meter"><div style="width:75%"></div></div>
+              <div class="case-meta">
+                <span>Score <strong>45</strong></span>
+                <span>Alerts <strong>3</strong></span>
+                <span>repeated_failed_payments</span>
+              </div>
+            </article>
+            
+            <article class="case-card">
+              <div class="case-top">
+                <div>
+                  <h3>SME 0110 SAS</h3>
+                  <span>C0110 - Construction - FR</span>
+                </div>
+                <span class="badge badge-medium-priority">Medium priority</span>
+              </div>
+              <div class="risk-meter"><div style="width:75%"></div></div>
+              <div class="case-meta">
+                <span>Score <strong>45</strong></span>
+                <span>Alerts <strong>3</strong></span>
+                <span>repeated_failed_payments</span>
+              </div>
+            </article>
+            
+            <article class="case-card">
+              <div class="case-top">
+                <div>
+                  <h3>SME 0048 SAS</h3>
+                  <span>C0048 - Retail - DE</span>
+                </div>
+                <span class="badge badge-medium-priority">Medium priority</span>
+              </div>
+              <div class="risk-meter"><div style="width:67%"></div></div>
+              <div class="case-meta">
+                <span>Score <strong>40</strong></span>
+                <span>Alerts <strong>2</strong></span>
+                <span>frequency_spike,dormant_to_active</span>
+              </div>
+            </article>
+            </div>
+    </section>
+    
+    </div>
+
+    <div class="two-col">
+      
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Case Priority Mix</h2>
+          <p>Customer-level queue after alert aggregation</p>
+        </div>
+      </div>
+      <div class="donut-wrap">
+        <div class="donut" style="background: conic-gradient(#dc2626 0 0.00%, #d97706 0.00% 25.00%, #0f766e 25.00% 100.00%);">
+          <div class="donut-hole"><strong>20</strong><span>cases</span></div>
+        </div>
+        <div class="legend">
+          <div><span class="dot red"></span>High priority <strong>0</strong></div>
+          <div><span class="dot amber"></span>Medium priority <strong>5</strong></div>
+          <div><span class="dot teal"></span>Low priority <strong>15</strong></div>
+        </div>
+      </div>
+    </section>
+    
+      
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Priority x Risk Tier</h2>
+          <p>How case severity intersects with customer risk tier</p>
+        </div>
+      </div>
+      <table class="matrix">
+        <thead><tr><th></th><th>High tier</th><th>Medium tier</th><th>Low tier</th></tr></thead>
+        <tbody><tr><th>High priority</th><td class="matrix-cell">0</td><td class="matrix-cell">0</td><td class="matrix-cell">0</td></tr><tr><th>Medium priority</th><td class="matrix-cell">0</td><td class="matrix-cell">1</td><td class="matrix-cell">4</td></tr><tr><th>Low priority</th><td class="matrix-cell">1</td><td class="matrix-cell">3</td><td class="matrix-cell">11</td></tr></tbody>
+      </table>
+    </section>
+    
+    </div>
+
+    <div class="two-col">
+      
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Alert Type Distribution</h2>
+          <p>Which investigation rules are firing most often</p>
+        </div>
+      </div>
+      
+            <div class="bar-row">
+              <div class="bar-label">amount_outlier</div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+              <div class="bar-value">10</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">repeated_failed_payments</div>
+              <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+              <div class="bar-value">9</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">counterparty_concentration</div>
+              <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+              <div class="bar-value">4</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">frequency_spike</div>
+              <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+              <div class="bar-value">4</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">dormant_to_active</div>
+              <div class="bar-track"><div class="bar-fill" style="width:10%"></div></div>
+              <div class="bar-value">1</div>
+            </div>
+            
+    </section>
+    
+      
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Risk Score by Industry</h2>
+          <p>Aggregated customer case scores by sector</p>
+        </div>
+      </div>
+      
+            <div class="bar-row">
+              <div class="bar-label">Construction</div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+              <div class="bar-value">165.0</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">E-commerce</div>
+              <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+              <div class="bar-value">130.0</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">Real Estate</div>
+              <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+              <div class="bar-value">100.0</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">Retail</div>
+              <div class="bar-track"><div class="bar-fill" style="width:51%"></div></div>
+              <div class="bar-value">85.0</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">Logistics</div>
+              <div class="bar-track"><div class="bar-fill" style="width:27%"></div></div>
+              <div class="bar-value">45.0</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">Consulting</div>
+              <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
+              <div class="bar-value">20.0</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">IT Services</div>
+              <div class="bar-track"><div class="bar-fill" style="width:12%"></div></div>
+              <div class="bar-value">20.0</div>
+            </div>
+            
+    </section>
+    
+    </div>
+
+    <div class="two-col">
+      
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Risk Score by Country</h2>
+          <p>Geographic segmentation for review planning</p>
+        </div>
+      </div>
+      
+            <div class="bar-row">
+              <div class="bar-label">IT</div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+              <div class="bar-value">120.0</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">NL</div>
+              <div class="bar-track"><div class="bar-fill" style="width:95%"></div></div>
+              <div class="bar-value">115.0</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">FR</div>
+              <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+              <div class="bar-value">90.0</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">BE</div>
+              <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
+              <div class="bar-value">85.0</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">DE</div>
+              <div class="bar-track"><div class="bar-fill" style="width:54%"></div></div>
+              <div class="bar-value">65.0</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">PT</div>
+              <div class="bar-track"><div class="bar-fill" style="width:37%"></div></div>
+              <div class="bar-value">45.0</div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-label">ES</div>
+              <div class="bar-track"><div class="bar-fill" style="width:37%"></div></div>
+              <div class="bar-value">45.0</div>
+            </div>
+            
+    </section>
+    
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>Indicator Logic</h2>
+            <p>Rules are transparent so risk users can challenge thresholds</p>
+          </div>
+        </div>
+        <table>
+          <tbody>
+            <tr><th>Amount outlier</th><td>Outbound amount above customer baseline and at least EUR 10k</td></tr>
+            <tr><th>Frequency spike</th><td>Daily transaction count at least 4x rolling baseline</td></tr>
+            <tr><th>Counterparty concentration</th><td>At least 55% of recent outbound volume to one beneficiary</td></tr>
+            <tr><th>Failed payments</th><td>Repeated failures in a short investigation window</td></tr>
+            <tr><th>Dormant-to-active</th><td>Meaningful activity after at least 30 inactive days</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="panel full">
+      <div class="section-head">
+        <div>
+          <h2>Prioritized Investigation Cases</h2>
+          <p>Customer-level aggregation of alerts, scores, business profile, and review priority</p>
+        </div>
+      </div>
+      <table><thead><tr><th>customer_id</th><th>company_name</th><th>industry</th><th>country</th><th>risk_tier</th><th>alert_count</th><th>total_risk_score</th><th>alert_types</th><th>investigation_priority</th></tr></thead><tbody><tr><td>C0088</td><td>SME 0088 SAS</td><td>E-commerce</td><td>IT</td><td><span class="badge badge-low">low</span></td><td class="numeric">2</td><td class="numeric">50</td><td>amount_outlier</td><td><span class="badge badge-medium-priority">Medium priority</span></td></tr><tr><td>C0018</td><td>SME 0018 SAS</td><td>Retail</td><td>BE</td><td><span class="badge badge-low">low</span></td><td class="numeric">3</td><td class="numeric">45</td><td>repeated_failed_payments</td><td><span class="badge badge-medium-priority">Medium priority</span></td></tr><tr><td>C0055</td><td>SME 0055 SAS</td><td>Construction</td><td>PT</td><td><span class="badge badge-medium">medium</span></td><td class="numeric">3</td><td class="numeric">45</td><td>repeated_failed_payments</td><td><span class="badge badge-medium-priority">Medium priority</span></td></tr><tr><td>C0110</td><td>SME 0110 SAS</td><td>Construction</td><td>FR</td><td><span class="badge badge-low">low</span></td><td class="numeric">3</td><td class="numeric">45</td><td>repeated_failed_payments</td><td><span class="badge badge-medium-priority">Medium priority</span></td></tr><tr><td>C0048</td><td>SME 0048 SAS</td><td>Retail</td><td>DE</td><td><span class="badge badge-low">low</span></td><td class="numeric">2</td><td class="numeric">40</td><td>frequency_spike,dormant_to_active</td><td><span class="badge badge-medium-priority">Medium priority</span></td></tr><tr><td>C0005</td><td>SME 0005 SAS</td><td>Real Estate</td><td>NL</td><td><span class="badge badge-low">low</span></td><td class="numeric">1</td><td class="numeric">25</td><td>amount_outlier</td><td><span class="badge badge-low-priority">Low priority</span></td></tr><tr><td>C0026</td><td>SME 0026 SAS</td><td>Real Estate</td><td>NL</td><td><span class="badge badge-low">low</span></td><td class="numeric">1</td><td class="numeric">25</td><td>amount_outlier</td><td><span class="badge badge-low-priority">Low priority</span></td></tr><tr><td>C0035</td><td>SME 0035 SAS</td><td>Construction</td><td>ES</td><td><span class="badge badge-medium">medium</span></td><td class="numeric">1</td><td class="numeric">25</td><td>amount_outlier</td><td><span class="badge badge-low-priority">Low priority</span></td></tr><tr><td>C0036</td><td>SME 0036 SAS</td><td>Construction</td><td>NL</td><td><span class="badge badge-high">high</span></td><td class="numeric">1</td><td class="numeric">25</td><td>amount_outlier</td><td><span class="badge badge-low-priority">Low priority</span></td></tr><tr><td>C0043</td><td>SME 0043 SAS</td><td>Logistics</td><td>DE</td><td><span class="badge badge-medium">medium</span></td><td class="numeric">1</td><td class="numeric">25</td><td>amount_outlier</td><td><span class="badge badge-low-priority">Low priority</span></td></tr><tr><td>C0045</td><td>SME 0045 SAS</td><td>Real Estate</td><td>IT</td><td><span class="badge badge-low">low</span></td><td class="numeric">1</td><td class="numeric">25</td><td>amount_outlier</td><td><span class="badge badge-low-priority">Low priority</span></td></tr><tr><td>C0051</td><td>SME 0051 SAS</td><td>Real Estate</td><td>IT</td><td><span class="badge badge-low">low</span></td><td class="numeric">1</td><td class="numeric">25</td><td>amount_outlier</td><td><span class="badge badge-low-priority">Low priority</span></td></tr><tr><td>C0107</td><td>SME 0107 SAS</td><td>Construction</td><td>FR</td><td><span class="badge badge-medium">medium</span></td><td class="numeric">1</td><td class="numeric">25</td><td>amount_outlier</td><td><span class="badge badge-low-priority">Low priority</span></td></tr><tr><td>C0007</td><td>SME 0007 SAS</td><td>E-commerce</td><td>BE</td><td><span class="badge badge-low">low</span></td><td class="numeric">1</td><td class="numeric">20</td><td>counterparty_concentration</td><td><span class="badge badge-low-priority">Low priority</span></td></tr><tr><td>C0012</td><td>SME 0012 SAS</td><td>E-commerce</td><td>NL</td><td><span class="badge badge-low">low</span></td><td class="numeric">1</td><td class="numeric">20</td><td>frequency_spike</td><td><span class="badge badge-low-priority">Low priority</span></td></tr><tr><td>C0021</td><td>SME 0021 SAS</td><td>E-commerce</td><td>NL</td><td><span class="badge badge-low">low</span></td><td class="numeric">1</td><td class="numeric">20</td><td>counterparty_concentration</td><td><span class="badge badge-low-priority">Low priority</span></td></tr><tr><td>C0064</td><td>SME 0064 SAS</td><td>Logistics</td><td>IT</td><td><span class="badge badge-low">low</span></td><td class="numeric">1</td><td class="numeric">20</td><td>counterparty_concentration</td><td><span class="badge badge-low-priority">Low priority</span></td></tr><tr><td>C0072</td><td>SME 0072 SAS</td><td>Consulting</td><td>ES</td><td><span class="badge badge-low">low</span></td><td class="numeric">1</td><td class="numeric">20</td><td>frequency_spike</td><td><span class="badge badge-low-priority">Low priority</span></td></tr></tbody></table>
+    </section>
+
+    <section class="panel full">
+      <div class="section-head">
+        <div>
+          <h2>Alert Details</h2>
+          <p>Transaction-level or customer-level explanation that supports analyst review</p>
+        </div>
+      </div>
+      <table><thead><tr><th>customer_id</th><th>transaction_date</th><th>alert_type</th><th>risk_points</th><th>alert_reason</th><th>alert_details</th></tr></thead><tbody><tr><td>C0005</td><td>2025-01-28</td><td><span class="badge badge-amount_outlier">amount_outlier</span></td><td class="numeric">25</td><td>High-value transaction outlier</td><td>transaction_id=T0000091; amount_eur=28997.64; z_score=5.78</td></tr><tr><td>C0007</td><td>2025-04-30</td><td><span class="badge badge-counterparty_concentration">counterparty_concentration</span></td><td class="numeric">20</td><td>High concentration of outbound funds to one counterparty</td><td>counterparty_id=CP0107; concentration_ratio=0.551; amount=63243.0</td></tr><tr><td>C0012</td><td>2025-04-02</td><td><span class="badge badge-frequency_spike">frequency_spike</span></td><td class="numeric">20</td><td>Sudden spike in daily transaction frequency</td><td>tx_count=31; rolling_avg_tx_count=1.5; outbound_amount=31680.0</td></tr><tr><td>C0018</td><td>2025-04-22</td><td><span class="badge badge-repeated_failed_payments">repeated_failed_payments</span></td><td class="numeric">15</td><td>Repeated failed payments over a short period</td><td>failed_count_7d=8; failed_amount_7d=19081.96</td></tr><tr><td>C0018</td><td>2025-04-23</td><td><span class="badge badge-repeated_failed_payments">repeated_failed_payments</span></td><td class="numeric">15</td><td>Repeated failed payments over a short period</td><td>failed_count_7d=11; failed_amount_7d=27234.96</td></tr><tr><td>C0018</td><td>2025-04-24</td><td><span class="badge badge-repeated_failed_payments">repeated_failed_payments</span></td><td class="numeric">15</td><td>Repeated failed payments over a short period</td><td>failed_count_7d=13; failed_amount_7d=31842.96</td></tr><tr><td>C0021</td><td>2025-04-30</td><td><span class="badge badge-counterparty_concentration">counterparty_concentration</span></td><td class="numeric">20</td><td>High concentration of outbound funds to one counterparty</td><td>counterparty_id=CP0116; concentration_ratio=0.939; amount=99491.0</td></tr><tr><td>C0026</td><td>2025-04-29</td><td><span class="badge badge-amount_outlier">amount_outlier</span></td><td class="numeric">25</td><td>High-value transaction outlier</td><td>transaction_id=T0000870; amount_eur=10243.71; z_score=3.05</td></tr><tr><td>C0035</td><td>2025-03-14</td><td><span class="badge badge-amount_outlier">amount_outlier</span></td><td class="numeric">25</td><td>High-value transaction outlier</td><td>transaction_id=T0003840; amount_eur=57549.0; z_score=4.24</td></tr><tr><td>C0036</td><td>2025-04-27</td><td><span class="badge badge-amount_outlier">amount_outlier</span></td><td class="numeric">25</td><td>High-value transaction outlier</td><td>transaction_id=T0001133; amount_eur=17554.69; z_score=4.33</td></tr><tr><td>C0043</td><td>2025-02-22</td><td><span class="badge badge-amount_outlier">amount_outlier</span></td><td class="numeric">25</td><td>High-value transaction outlier</td><td>transaction_id=T0001359; amount_eur=13397.38; z_score=5.26</td></tr><tr><td>C0045</td><td>2025-01-09</td><td><span class="badge badge-amount_outlier">amount_outlier</span></td><td class="numeric">25</td><td>High-value transaction outlier</td><td>transaction_id=T0001430; amount_eur=10056.4; z_score=3.57</td></tr><tr><td>C0048</td><td>2025-04-04</td><td><span class="badge badge-frequency_spike">frequency_spike</span></td><td class="numeric">20</td><td>Sudden spike in daily transaction frequency</td><td>tx_count=35; rolling_avg_tx_count=1.33; outbound_amount=30951.0</td></tr><tr><td>C0048</td><td>2025-04-04</td><td><span class="badge badge-dormant_to_active">dormant_to_active</span></td><td class="numeric">20</td><td>Dormant account became active with meaningful volume</td><td>inactive_days=45; tx_count=35; outbound_amount=30951.0</td></tr><tr><td>C0051</td><td>2025-02-16</td><td><span class="badge badge-amount_outlier">amount_outlier</span></td><td class="numeric">25</td><td>High-value transaction outlier</td><td>transaction_id=T0001632; amount_eur=13685.25; z_score=3.25</td></tr><tr><td>C0055</td><td>2025-04-07</td><td><span class="badge badge-repeated_failed_payments">repeated_failed_payments</span></td><td class="numeric">15</td><td>Repeated failed payments over a short period</td><td>failed_count_7d=7; failed_amount_7d=9800.83</td></tr><tr><td>C0055</td><td>2025-04-08</td><td><span class="badge badge-repeated_failed_payments">repeated_failed_payments</span></td><td class="numeric">15</td><td>Repeated failed payments over a short period</td><td>failed_count_7d=9; failed_amount_7d=14092.83</td></tr><tr><td>C0055</td><td>2025-04-09</td><td><span class="badge badge-repeated_failed_payments">repeated_failed_payments</span></td><td class="numeric">15</td><td>Repeated failed payments over a short period</td><td>failed_count_7d=11; failed_amount_7d=19508.83</td></tr><tr><td>C0064</td><td>2025-04-30</td><td><span class="badge badge-counterparty_concentration">counterparty_concentration</span></td><td class="numeric">20</td><td>High concentration of outbound funds to one counterparty</td><td>counterparty_id=CP0098; concentration_ratio=0.964; amount=72931.0</td></tr><tr><td>C0072</td><td>2025-04-23</td><td><span class="badge badge-frequency_spike">frequency_spike</span></td><td class="numeric">20</td><td>Sudden spike in daily transaction frequency</td><td>tx_count=13; rolling_avg_tx_count=1.0; outbound_amount=53806.0</td></tr><tr><td>C0088</td><td>2025-03-14</td><td><span class="badge badge-amount_outlier">amount_outlier</span></td><td class="numeric">25</td><td>High-value transaction outlier</td><td>transaction_id=T0003842; amount_eur=50972.0; z_score=4.59</td></tr><tr><td>C0088</td><td>2025-04-05</td><td><span class="badge badge-amount_outlier">amount_outlier</span></td><td class="numeric">25</td><td>High-value transaction outlier</td><td>transaction_id=T0003843; amount_eur=47092.0; z_score=4.22</td></tr><tr><td>C0097</td><td>2025-03-29</td><td><span class="badge badge-frequency_spike">frequency_spike</span></td><td class="numeric">20</td><td>Sudden spike in daily transaction frequency</td><td>tx_count=33; rolling_avg_tx_count=1.36; outbound_amount=31135.0</td></tr><tr><td>C0102</td><td>2025-04-30</td><td><span class="badge badge-counterparty_concentration">counterparty_concentration</span></td><td class="numeric">20</td><td>High concentration of outbound funds to one counterparty</td><td>counterparty_id=CP0094; concentration_ratio=0.931; amount=80564.0</td></tr><tr><td>C0107</td><td>2025-03-05</td><td><span class="badge badge-amount_outlier">amount_outlier</span></td><td class="numeric">25</td><td>High-value transaction outlier</td><td>transaction_id=T0003468; amount_eur=11856.14; z_score=3.94</td></tr><tr><td>C0110</td><td>2025-04-12</td><td><span class="badge badge-repeated_failed_payments">repeated_failed_payments</span></td><td class="numeric">15</td><td>Repeated failed payments over a short period</td><td>failed_count_7d=6; failed_amount_7d=11907.32</td></tr><tr><td>C0110</td><td>2025-04-13</td><td><span class="badge badge-repeated_failed_payments">repeated_failed_payments</span></td><td class="numeric">15</td><td>Repeated failed payments over a short period</td><td>failed_count_7d=8; failed_amount_7d=17545.32</td></tr><tr><td>C0110</td><td>2025-04-14</td><td><span class="badge badge-repeated_failed_payments">repeated_failed_payments</span></td><td class="numeric">15</td><td>Repeated failed payments over a short period</td><td>failed_count_7d=9; failed_amount_7d=20450.32</td></tr></tbody></table>
+    </section>
+  </main>
+</body>
+</html>

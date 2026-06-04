@@ -1,0 +1,29 @@
+customer_id,transaction_date,alert_type,risk_points,alert_reason,alert_details
+C0005,2025-01-28,amount_outlier,25,High-value transaction outlier,transaction_id=T0000091; amount_eur=28997.64; z_score=5.78
+C0007,2025-04-30,counterparty_concentration,20,High concentration of outbound funds to one counterparty,counterparty_id=CP0107; concentration_ratio=0.551; amount=63243.0
+C0012,2025-04-02,frequency_spike,20,Sudden spike in daily transaction frequency,tx_count=31; rolling_avg_tx_count=1.5; outbound_amount=31680.0
+C0018,2025-04-22,repeated_failed_payments,15,Repeated failed payments over a short period,failed_count_7d=8; failed_amount_7d=19081.96
+C0018,2025-04-23,repeated_failed_payments,15,Repeated failed payments over a short period,failed_count_7d=11; failed_amount_7d=27234.96
+C0018,2025-04-24,repeated_failed_payments,15,Repeated failed payments over a short period,failed_count_7d=13; failed_amount_7d=31842.96
+C0021,2025-04-30,counterparty_concentration,20,High concentration of outbound funds to one counterparty,counterparty_id=CP0116; concentration_ratio=0.939; amount=99491.0
+C0026,2025-04-29,amount_outlier,25,High-value transaction outlier,transaction_id=T0000870; amount_eur=10243.71; z_score=3.05
+C0035,2025-03-14,amount_outlier,25,High-value transaction outlier,transaction_id=T0003840; amount_eur=57549.0; z_score=4.24
+C0036,2025-04-27,amount_outlier,25,High-value transaction outlier,transaction_id=T0001133; amount_eur=17554.69; z_score=4.33
+C0043,2025-02-22,amount_outlier,25,High-value transaction outlier,transaction_id=T0001359; amount_eur=13397.38; z_score=5.26
+C0045,2025-01-09,amount_outlier,25,High-value transaction outlier,transaction_id=T0001430; amount_eur=10056.4; z_score=3.57
+C0048,2025-04-04,frequency_spike,20,Sudden spike in daily transaction frequency,tx_count=35; rolling_avg_tx_count=1.33; outbound_amount=30951.0
+C0048,2025-04-04,dormant_to_active,20,Dormant account became active with meaningful volume,inactive_days=45; tx_count=35; outbound_amount=30951.0
+C0051,2025-02-16,amount_outlier,25,High-value transaction outlier,transaction_id=T0001632; amount_eur=13685.25; z_score=3.25
+C0055,2025-04-07,repeated_failed_payments,15,Repeated failed payments over a short period,failed_count_7d=7; failed_amount_7d=9800.83
+C0055,2025-04-08,repeated_failed_payments,15,Repeated failed payments over a short period,failed_count_7d=9; failed_amount_7d=14092.83
+C0055,2025-04-09,repeated_failed_payments,15,Repeated failed payments over a short period,failed_count_7d=11; failed_amount_7d=19508.83
+C0064,2025-04-30,counterparty_concentration,20,High concentration of outbound funds to one counterparty,counterparty_id=CP0098; concentration_ratio=0.964; amount=72931.0
+C0072,2025-04-23,frequency_spike,20,Sudden spike in daily transaction frequency,tx_count=13; rolling_avg_tx_count=1.0; outbound_amount=53806.0
+C0088,2025-03-14,amount_outlier,25,High-value transaction outlier,transaction_id=T0003842; amount_eur=50972.0; z_score=4.59
+C0088,2025-04-05,amount_outlier,25,High-value transaction outlier,transaction_id=T0003843; amount_eur=47092.0; z_score=4.22
+C0097,2025-03-29,frequency_spike,20,Sudden spike in daily transaction frequency,tx_count=33; rolling_avg_tx_count=1.36; outbound_amount=31135.0
+C0102,2025-04-30,counterparty_concentration,20,High concentration of outbound funds to one counterparty,counterparty_id=CP0094; concentration_ratio=0.931; amount=80564.0
+C0107,2025-03-05,amount_outlier,25,High-value transaction outlier,transaction_id=T0003468; amount_eur=11856.14; z_score=3.94
+C0110,2025-04-12,repeated_failed_payments,15,Repeated failed payments over a short period,failed_count_7d=6; failed_amount_7d=11907.32
+C0110,2025-04-13,repeated_failed_payments,15,Repeated failed payments over a short period,failed_count_7d=8; failed_amount_7d=17545.32
+C0110,2025-04-14,repeated_failed_payments,15,Repeated failed payments over a short period,failed_count_7d=9; failed_amount_7d=20450.32
