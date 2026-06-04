@@ -13,6 +13,7 @@ outputs/dashboard.html
 ```
 
 The dashboard includes:
+
 - portfolio KPIs
 - alert timeline
 - investigation queue
@@ -39,20 +40,20 @@ The project uses synthetic data only. It does not use, reproduce, or infer any r
 
 ```text
 qonto_risk_compliance_project/
-├── app.py                         # Optional Streamlit dashboard
-├── build_static_dashboard.py      # No-dependency HTML dashboard generator
-├── generate_data.py               # Synthetic SME banking data generation
-├── run_risk_pipeline.py           # Risk alert and investigation case pipeline
-├── risk_queries.sql               # SQL views for risk indicators
-├── requirements.txt               # Optional Python dependencies
-├── INTERVIEW_GUIDE.md             # Short interview explanation
-├── data/                          # Generated synthetic source data
-├── outputs/                       # Generated alerts, cases, dashboard
-└── docs/
-    ├── business_context.md
-    ├── data_dictionary.md
-    ├── methodology.md
-    └── github_upload_guide.md
+|-- app.py                         # Optional Streamlit dashboard
+|-- build_static_dashboard.py      # No-dependency HTML dashboard generator
+|-- generate_data.py               # Synthetic SME banking data generation
+|-- run_risk_pipeline.py           # Risk alert and investigation case pipeline
+|-- risk_queries.sql               # SQL views for risk indicators
+|-- requirements.txt               # Optional Python dependencies
+|-- INTERVIEW_GUIDE.md             # Short interview explanation
+|-- data/                          # Generated synthetic source data
+|-- outputs/                       # Generated alerts, cases, dashboard
+`-- docs/
+    |-- business_context.md
+    |-- data_dictionary.md
+    |-- methodology.md
+    `-- github_upload_guide.md
 ```
 
 ## How To Run
