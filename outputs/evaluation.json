@@ -1,0 +1,40 @@
+{
+  "seeds": 50,
+  "rules": {
+    "amount_outlier": {
+      "tp": 143,
+      "fp": 388,
+      "fn": 7,
+      "precision": 0.269,
+      "recall": 0.953
+    },
+    "frequency_spike": {
+      "tp": 150,
+      "fp": 81,
+      "fn": 0,
+      "precision": 0.649,
+      "recall": 1.0
+    },
+    "counterparty_concentration": {
+      "tp": 147,
+      "fp": 57,
+      "fn": 3,
+      "precision": 0.721,
+      "recall": 0.98
+    },
+    "repeated_failed_payments": {
+      "tp": 150,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "dormant_to_active": {
+      "tp": 146,
+      "fp": 8,
+      "fn": 4,
+      "precision": 0.948,
+      "recall": 0.973
+    }
+  }
+}

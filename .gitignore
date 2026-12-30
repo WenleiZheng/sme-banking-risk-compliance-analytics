@@ -7,3 +7,6 @@ env/
 .env
 .streamlit/secrets.toml
 
+data/
+.pytest_cache/
+.ruff_cache/

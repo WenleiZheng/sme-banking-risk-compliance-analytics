@@ -44,6 +44,10 @@
 | `direction` | text | Inbound or outbound |
 | `status` | text | Completed or failed |
 
+## `injected_scenarios`
+
+Ground truth written by the generator: `customer_id`, `alert_type`. Read only by `evaluate.py`.
+
 ## Output: `risk_alerts.csv`
 
 | Column | Description |
@@ -64,8 +68,8 @@
 | `industry` | Customer industry |
 | `country` | Customer country |
 | `risk_tier` | Baseline customer risk tier |
-| `alert_count` | Number of alerts linked to the customer |
-| `total_risk_score` | Sum of alert risk points |
+| `alert_count` | Number of alerts linked to the customer (a rule can fire on several days) |
+| `total_risk_score` | Sum of risk points, each rule counted once |
 | `alert_types` | Triggered alert families |
 | `first_alert_date` | First alert date |
 | `last_alert_date` | Last alert date |

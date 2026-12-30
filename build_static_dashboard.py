@@ -3,9 +3,7 @@ from __future__ import annotations
 import csv
 import html
 from collections import Counter, defaultdict
-from datetime import datetime
 from pathlib import Path
-
 
 BASE_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = BASE_DIR / "outputs"
@@ -271,7 +269,6 @@ def main() -> None:
     customers_with_alert = len({row["customer_id"] for row in alerts})
     alert_rate = customers_with_alert / max(1, len(summary))
     high_or_medium = priority_counts.get("High priority", 0) + priority_counts.get("Medium priority", 0)
-    latest_run = datetime.now().strftime("%Y-%m-%d %H:%M")
 
     html_doc = f"""<!doctype html>
 <html lang="en">
@@ -658,9 +655,9 @@ def main() -> None:
       <div>
         <div class="eyebrow">Risk & Compliance Analytics Cockpit</div>
         <h1>SME Banking Investigation Dashboard</h1>
-        <p>Operational view for identifying unusual SME transaction behavior, prioritizing enhanced reviews, and explaining alert logic to non-technical compliance users.</p>
+        <p>Rule alerts on synthetic SME transactions, aggregated into a review queue.</p>
       </div>
-      <div class="run-tag">Synthetic portfolio<br>Run generated: {esc(latest_run)}</div>
+      <div class="run-tag">Synthetic data only<br>Not affiliated with any company</div>
     </div>
   </header>
   <main>
@@ -699,10 +696,10 @@ def main() -> None:
         </div>
         <table>
           <tbody>
-            <tr><th>Amount outlier</th><td>Outbound amount above customer baseline and at least EUR 10k</td></tr>
-            <tr><th>Frequency spike</th><td>Daily transaction count at least 4x rolling baseline</td></tr>
-            <tr><th>Counterparty concentration</th><td>At least 55% of recent outbound volume to one beneficiary</td></tr>
-            <tr><th>Failed payments</th><td>Repeated failures in a short investigation window</td></tr>
+            <tr><th>Amount outlier</th><td>At least 3 std above earlier outbound payments and at least EUR 10k</td></tr>
+            <tr><th>Frequency spike</th><td>At least 12 transactions in a day and 4x the previous 30-day average</td></tr>
+            <tr><th>Counterparty concentration</th><td>At least 55% of 60-day outbound volume (min EUR 15k) to one beneficiary</td></tr>
+            <tr><th>Failed payments</th><td>At least 6 failures in 7 calendar days</td></tr>
             <tr><th>Dormant-to-active</th><td>Meaningful activity after at least 30 inactive days</td></tr>
           </tbody>
         </table>

@@ -29,28 +29,27 @@ SELECT
 FROM completed_transactions
 GROUP BY customer_id, transaction_date;
 
+-- Every rule is point-in-time: a row dated D only uses data dated D or earlier.
+
 CREATE VIEW amount_outlier_alerts AS
-WITH customer_stats AS (
+WITH scored AS (
     SELECT
+        transaction_id,
         customer_id,
-        AVG(amount_eur) AS avg_amount,
-        AVG(amount_eur * amount_eur) - AVG(amount_eur) * AVG(amount_eur) AS variance_amount
+        transaction_date,
+        counterparty_id,
+        amount_eur,
+        COUNT(*) OVER prior AS prior_count,
+        AVG(amount_eur) OVER prior AS avg_amount,
+        AVG(amount_eur * amount_eur) OVER prior AS avg_square
     FROM completed_transactions
     WHERE direction = 'outbound'
-    GROUP BY customer_id
-),
-scored AS (
-    SELECT
-        t.transaction_id,
-        t.customer_id,
-        t.transaction_date,
-        t.counterparty_id,
-        t.amount_eur,
-        s.avg_amount,
-        sqrt(CASE WHEN s.variance_amount < 1 THEN 1 ELSE s.variance_amount END) AS std_amount
-    FROM completed_transactions t
-    JOIN customer_stats s ON t.customer_id = s.customer_id
-    WHERE t.direction = 'outbound'
+    -- Baseline: this customer's outbound payments on earlier days only.
+    WINDOW prior AS (
+        PARTITION BY customer_id
+        ORDER BY julianday(transaction_date)
+        RANGE BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+    )
 )
 SELECT
     transaction_id,
@@ -58,11 +57,13 @@ SELECT
     transaction_date,
     counterparty_id,
     amount_eur,
-    ROUND((amount_eur - avg_amount) / std_amount, 2) AS z_score,
+    ROUND((amount_eur - avg_amount) / sqrt(max(avg_square - avg_amount * avg_amount, 1)), 2)
+        AS z_score,
     'amount_outlier' AS alert_type,
     25 AS risk_points
 FROM scored
-WHERE amount_eur >= avg_amount + 3 * std_amount
+WHERE prior_count >= 5
+  AND amount_eur >= avg_amount + 3 * sqrt(max(avg_square - avg_amount * avg_amount, 1))
   AND amount_eur >= 10000;
 
 CREATE VIEW frequency_spike_alerts AS
@@ -72,11 +73,12 @@ WITH daily_with_baseline AS (
         transaction_date,
         tx_count,
         outbound_amount,
-        AVG(tx_count) OVER (
+        -- Average over the previous 30 calendar days, days without activity included.
+        COALESCE(SUM(tx_count) OVER (
             PARTITION BY customer_id
-            ORDER BY transaction_date
-            ROWS BETWEEN 30 PRECEDING AND 1 PRECEDING
-        ) AS rolling_avg_tx_count
+            ORDER BY julianday(transaction_date)
+            RANGE BETWEEN 30 PRECEDING AND 1 PRECEDING
+        ), 0) / 30.0 AS rolling_avg_tx_count
     FROM customer_daily_activity
 )
 SELECT
@@ -88,19 +90,23 @@ SELECT
     'frequency_spike' AS alert_type,
     20 AS risk_points
 FROM daily_with_baseline
-WHERE rolling_avg_tx_count IS NOT NULL
+WHERE julianday(transaction_date) >=
+          (SELECT julianday(MIN(transaction_date)) + 30 FROM transactions)
   AND tx_count >= rolling_avg_tx_count * 4
   AND tx_count >= 12;
 
 CREATE VIEW counterparty_concentration_alerts AS
-WITH outbound_by_counterparty AS (
+WITH as_of AS (
+    SELECT MAX(transaction_date) AS as_of_date FROM transactions
+),
+outbound_by_counterparty AS (
     SELECT
         customer_id,
         counterparty_id,
         SUM(amount_eur) AS amount_to_counterparty
-    FROM completed_transactions
+    FROM completed_transactions, as_of
     WHERE direction = 'outbound'
-      AND transaction_date >= '2025-03-01'
+      AND julianday(transaction_date) > julianday(as_of_date) - 60
     GROUP BY customer_id, counterparty_id
 ),
 customer_outbound AS (
@@ -112,6 +118,7 @@ customer_outbound AS (
 )
 SELECT
     b.customer_id,
+    as_of.as_of_date AS transaction_date,
     b.counterparty_id,
     ROUND(b.amount_to_counterparty, 2) AS amount_to_counterparty,
     ROUND(c.total_outbound, 2) AS total_outbound,
@@ -120,6 +127,7 @@ SELECT
     20 AS risk_points
 FROM outbound_by_counterparty b
 JOIN customer_outbound c ON b.customer_id = c.customer_id
+CROSS JOIN as_of
 WHERE c.total_outbound >= 15000
   AND b.amount_to_counterparty * 1.0 / c.total_outbound >= 0.55;
 
@@ -138,17 +146,14 @@ rolling_failed AS (
     SELECT
         customer_id,
         transaction_date,
-        SUM(failed_count) OVER (
-            PARTITION BY customer_id
-            ORDER BY transaction_date
-            ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
-        ) AS failed_count_7d,
-        SUM(failed_amount) OVER (
-            PARTITION BY customer_id
-            ORDER BY transaction_date
-            ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
-        ) AS failed_amount_7d
+        SUM(failed_count) OVER last_7_days AS failed_count_7d,
+        SUM(failed_amount) OVER last_7_days AS failed_amount_7d
     FROM failed_daily
+    WINDOW last_7_days AS (
+        PARTITION BY customer_id
+        ORDER BY julianday(transaction_date)
+        RANGE BETWEEN 6 PRECEDING AND CURRENT ROW
+    )
 )
 SELECT
     customer_id,
@@ -183,7 +188,5 @@ SELECT
     'dormant_to_active' AS alert_type,
     20 AS risk_points
 FROM daily
-WHERE previous_active_date IS NOT NULL
-  AND julianday(transaction_date) - julianday(previous_active_date) >= 30
+WHERE julianday(transaction_date) - julianday(previous_active_date) >= 30
   AND (tx_count >= 6 OR outbound_amount >= 12000);
-

@@ -4,7 +4,6 @@ import csv
 import sqlite3
 from pathlib import Path
 
-
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "data" / "qonto_risk_demo.db"
 SQL_PATH = BASE_DIR / "risk_queries.sql"
@@ -25,7 +24,7 @@ ALERT_QUERIES = {
         FROM frequency_spike_alerts
     """,
     "counterparty_concentration": """
-        SELECT customer_id, date('2025-04-30') AS transaction_date, alert_type, risk_points,
+        SELECT customer_id, transaction_date, alert_type, risk_points,
                'High concentration of outbound funds to one counterparty' AS alert_reason,
                'counterparty_id=' || counterparty_id || '; concentration_ratio=' || concentration_ratio || '; amount=' || amount_to_counterparty AS alert_details
         FROM counterparty_concentration_alerts
@@ -56,11 +55,8 @@ def write_csv(path: Path, rows: list[sqlite3.Row]) -> None:
         writer.writerows([dict(r) for r in rows])
 
 
-def main() -> None:
-    if not DB_PATH.exists():
-        raise FileNotFoundError("Database not found. Run generate_data.py first.")
-
-    conn = sqlite3.connect(DB_PATH)
+def run_rules(conn: sqlite3.Connection) -> None:
+    """Create the rule views, the alert table and the investigation queue."""
     conn.row_factory = sqlite3.Row
     conn.executescript(SQL_PATH.read_text(encoding="utf-8"))
 
@@ -90,28 +86,46 @@ def main() -> None:
     conn.execute(
         """
         CREATE TABLE investigation_cases AS
+        WITH rules_hit AS (
+            -- A rule counts once per customer, however many days it fired.
+            SELECT customer_id, alert_type, MAX(risk_points) AS risk_points,
+                   COUNT(*) AS alerts,
+                   MIN(transaction_date) AS first_date, MAX(transaction_date) AS last_date
+            FROM risk_alerts
+            GROUP BY customer_id, alert_type
+        )
         SELECT
             c.customer_id,
             c.company_name,
             c.industry,
             c.country,
             c.risk_tier,
-            COUNT(a.alert_type) AS alert_count,
+            SUM(a.alerts) AS alert_count,
             SUM(a.risk_points) AS total_risk_score,
-            GROUP_CONCAT(DISTINCT a.alert_type) AS alert_types,
-            MIN(a.transaction_date) AS first_alert_date,
-            MAX(a.transaction_date) AS last_alert_date,
+            GROUP_CONCAT(a.alert_type) AS alert_types,
+            MIN(a.first_date) AS first_alert_date,
+            MAX(a.last_date) AS last_alert_date,
             CASE
                 WHEN SUM(a.risk_points) >= 60 THEN 'High priority'
                 WHEN SUM(a.risk_points) >= 35 THEN 'Medium priority'
                 ELSE 'Low priority'
             END AS investigation_priority
         FROM customers c
-        JOIN risk_alerts a ON c.customer_id = a.customer_id
+        JOIN rules_hit a ON c.customer_id = a.customer_id
         GROUP BY c.customer_id, c.company_name, c.industry, c.country, c.risk_tier
-        ORDER BY total_risk_score DESC, alert_count DESC
+        ORDER BY total_risk_score DESC, alert_count DESC, c.customer_id
         """
     )
+
+    conn.commit()
+
+
+def main() -> None:
+    if not DB_PATH.exists():
+        raise FileNotFoundError("Database not found. Run generate_data.py first.")
+
+    conn = sqlite3.connect(DB_PATH)
+    run_rules(conn)
 
     summary_rows = conn.execute(
         """
@@ -130,11 +144,13 @@ def main() -> None:
         LEFT JOIN transactions t ON c.customer_id = t.customer_id
         LEFT JOIN investigation_cases ic ON c.customer_id = ic.customer_id
         GROUP BY c.customer_id
-        ORDER BY total_risk_score DESC, outbound_amount DESC
+        ORDER BY total_risk_score DESC, outbound_amount DESC, c.customer_id
         """
     ).fetchall()
 
-    alert_rows = conn.execute("SELECT * FROM risk_alerts ORDER BY customer_id, transaction_date").fetchall()
+    alert_rows = conn.execute(
+        "SELECT * FROM risk_alerts ORDER BY customer_id, transaction_date, alert_type, alert_details"
+    ).fetchall()
     case_rows = conn.execute("SELECT * FROM investigation_cases").fetchall()
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -142,7 +158,6 @@ def main() -> None:
     write_csv(OUTPUT_DIR / "risk_alerts.csv", alert_rows)
     write_csv(OUTPUT_DIR / "investigation_cases.csv", case_rows)
 
-    conn.commit()
     print(f"Alerts generated: {len(alert_rows)}")
     print(f"Investigation cases: {len(case_rows)}")
     print(f"Outputs written to: {OUTPUT_DIR}")

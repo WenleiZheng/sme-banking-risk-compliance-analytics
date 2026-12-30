@@ -7,13 +7,20 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
 
-
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 DB_PATH = DATA_DIR / "qonto_risk_demo.db"
 
-
-random.seed(42)
+DEFAULT_SEED = 42
+START = date(2025, 1, 1)
+DAYS = 120
+SCENARIOS = [
+    "amount_outlier",
+    "frequency_spike",
+    "counterparty_concentration",
+    "repeated_failed_payments",
+    "dormant_to_active",
+]
 
 
 INDUSTRIES = [
@@ -43,12 +50,12 @@ class Customer:
     onboarding_date: str
 
 
-def reset_database() -> sqlite3.Connection:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    if DB_PATH.exists():
-        DB_PATH.unlink()
+def reset_database(path: Path | str = DB_PATH) -> sqlite3.Connection:
+    if path != ":memory:":
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        Path(path).unlink(missing_ok=True)
 
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(path)
     conn.executescript(
         """
         CREATE TABLE customers (
@@ -90,6 +97,12 @@ def reset_database() -> sqlite3.Connection:
             FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
             FOREIGN KEY (counterparty_id) REFERENCES counterparties(counterparty_id)
         );
+
+        -- Ground truth for evaluation only; the rules never read it.
+        CREATE TABLE injected_scenarios (
+            customer_id TEXT NOT NULL,
+            alert_type TEXT NOT NULL
+        );
         """
     )
     return conn
@@ -97,7 +110,7 @@ def reset_database() -> sqlite3.Connection:
 
 def create_customers(n: int = 120) -> list[Customer]:
     customers: list[Customer] = []
-    start = date(2024, 1, 1)
+    start = date(2023, 1, 1)
     for i in range(1, n + 1):
         risk_tier = random.choices(RISK_TIERS, weights=[0.68, 0.25, 0.07], k=1)[0]
         customers.append(
@@ -154,31 +167,27 @@ def normal_transaction_amount(industry: str, risk_tier: str) -> float:
 def create_transactions(conn: sqlite3.Connection, customers: list[Customer], counterparties: list[tuple[str, str, str, str]]) -> None:
     txs = []
     tx_id = 1
-    start = date(2025, 1, 1)
-    days = 120
     cp_ids = [x[0] for x in counterparties]
 
+    # Which customers get a scenario changes with the seed.
+    picked = iter(random.sample([c.customer_id for c in customers], 15))
     suspicious_customers = {
-        "amount_outlier": ["C0007", "C0035", "C0088"],
-        "frequency_spike": ["C0012", "C0048", "C0097"],
-        "concentration": ["C0021", "C0064", "C0102"],
-        "failed_payments": ["C0018", "C0055", "C0110"],
-        "dormant": ["C0029", "C0072", "C0115"],
+        alert_type: [next(picked) for _ in range(3)] for alert_type in SCENARIOS
     }
 
     for c in customers:
         activity_rate = random.randint(8, 26)
-        if c.customer_id in suspicious_customers["dormant"]:
-            active_days = list(range(95, days))
+        if c.customer_id in suspicious_customers["dormant_to_active"]:
+            active_days = range(30)  # then silent until the injected burst
         else:
-            active_days = list(range(days))
+            active_days = range(DAYS)
 
         for d in active_days:
             if random.random() > activity_rate / 100:
                 continue
             tx_count = random.choices([1, 2, 3, 4], weights=[0.62, 0.23, 0.1, 0.05], k=1)[0]
             for _ in range(tx_count):
-                tx_date = start + timedelta(days=d)
+                tx_date = START + timedelta(days=d)
                 cp_id = random.choice(cp_ids)
                 amount = normal_transaction_amount(c.industry, c.risk_tier)
                 status = random.choices(["completed", "failed"], weights=[0.96, 0.04], k=1)[0]
@@ -199,7 +208,11 @@ def create_transactions(conn: sqlite3.Connection, customers: list[Customer], cou
                 )
                 tx_id += 1
 
-    tx_id = inject_scenarios(txs, tx_id, start, cp_ids, suspicious_customers)
+    inject_scenarios(txs, tx_id, START, cp_ids, suspicious_customers)
+    conn.executemany(
+        "INSERT INTO injected_scenarios VALUES (?, ?)",
+        [(cid, kind) for kind, ids in suspicious_customers.items() for cid in ids],
+    )
     conn.executemany("INSERT INTO transactions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", txs)
 
 
@@ -231,18 +244,18 @@ def inject_scenarios(txs, tx_id, start, cp_ids, suspicious_customers):
         for _ in range(random.randint(22, 35)):
             tx_id = add_tx(txs, tx_id, cid, random.choice(cp_ids), spike_day, random.randint(120, 1600))
 
-    for cid in suspicious_customers["concentration"]:
+    for cid in suspicious_customers["counterparty_concentration"]:
         cp_id = random.choice(cp_ids)
         for offset in range(88, 112):
             if random.random() < 0.65:
                 tx_id = add_tx(txs, tx_id, cid, cp_id, start + timedelta(days=offset), random.randint(1800, 9000))
 
-    for cid in suspicious_customers["failed_payments"]:
+    for cid in suspicious_customers["repeated_failed_payments"]:
         fail_day = start + timedelta(days=random.randint(84, 110))
         for i in range(random.randint(7, 12)):
             tx_id = add_tx(txs, tx_id, cid, random.choice(cp_ids), fail_day + timedelta(days=i % 4), random.randint(200, 4500), status="failed")
 
-    for cid in suspicious_customers["dormant"]:
+    for cid in suspicious_customers["dormant_to_active"]:
         active_day = start + timedelta(days=random.randint(100, 115))
         for _ in range(random.randint(8, 16)):
             tx_id = add_tx(txs, tx_id, cid, random.choice(cp_ids), active_day, random.randint(900, 8500))
@@ -260,22 +273,27 @@ def export_table(conn: sqlite3.Connection, table: str) -> None:
         writer.writerows(rows)
 
 
-def main() -> None:
-    conn = reset_database()
+def build(path: Path | str = DB_PATH, seed: int = DEFAULT_SEED) -> sqlite3.Connection:
+    """Create a fresh synthetic database. The same seed gives the same data."""
+    random.seed(seed)
+    conn = reset_database(path)
     customers = create_customers()
     counterparties = create_counterparties()
     insert_base_data(conn, customers, counterparties)
     create_transactions(conn, customers, counterparties)
     conn.commit()
+    return conn
 
+
+def main() -> None:
+    conn = build()
     for table in ["customers", "accounts", "counterparties", "transactions"]:
         export_table(conn, table)
 
     tx_count = conn.execute("SELECT COUNT(*) FROM transactions").fetchone()[0]
-    print(f"Generated {len(customers)} customers and {tx_count} transactions")
+    print(f"Generated 120 customers and {tx_count} transactions")
     print(f"Database: {DB_PATH}")
 
 
 if __name__ == "__main__":
     main()
-

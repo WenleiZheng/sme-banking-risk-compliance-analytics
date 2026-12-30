@@ -1,21 +1,21 @@
 customer_id,company_name,industry,country,risk_tier,alert_count,total_risk_score,alert_types,first_alert_date,last_alert_date,investigation_priority
-C0088,SME 0088 SAS,E-commerce,IT,low,2,50,amount_outlier,2025-03-14,2025-04-05,Medium priority
-C0018,SME 0018 SAS,Retail,BE,low,3,45,repeated_failed_payments,2025-04-22,2025-04-24,Medium priority
-C0055,SME 0055 SAS,Construction,PT,medium,3,45,repeated_failed_payments,2025-04-07,2025-04-09,Medium priority
-C0110,SME 0110 SAS,Construction,FR,low,3,45,repeated_failed_payments,2025-04-12,2025-04-14,Medium priority
-C0048,SME 0048 SAS,Retail,DE,low,2,40,"frequency_spike,dormant_to_active",2025-04-04,2025-04-04,Medium priority
-C0005,SME 0005 SAS,Real Estate,NL,low,1,25,amount_outlier,2025-01-28,2025-01-28,Low priority
-C0026,SME 0026 SAS,Real Estate,NL,low,1,25,amount_outlier,2025-04-29,2025-04-29,Low priority
-C0035,SME 0035 SAS,Construction,ES,medium,1,25,amount_outlier,2025-03-14,2025-03-14,Low priority
-C0036,SME 0036 SAS,Construction,NL,high,1,25,amount_outlier,2025-04-27,2025-04-27,Low priority
-C0043,SME 0043 SAS,Logistics,DE,medium,1,25,amount_outlier,2025-02-22,2025-02-22,Low priority
-C0045,SME 0045 SAS,Real Estate,IT,low,1,25,amount_outlier,2025-01-09,2025-01-09,Low priority
-C0051,SME 0051 SAS,Real Estate,IT,low,1,25,amount_outlier,2025-02-16,2025-02-16,Low priority
-C0107,SME 0107 SAS,Construction,FR,medium,1,25,amount_outlier,2025-03-05,2025-03-05,Low priority
-C0007,SME 0007 SAS,E-commerce,BE,low,1,20,counterparty_concentration,2025-04-30,2025-04-30,Low priority
-C0012,SME 0012 SAS,E-commerce,NL,low,1,20,frequency_spike,2025-04-02,2025-04-02,Low priority
-C0021,SME 0021 SAS,E-commerce,NL,low,1,20,counterparty_concentration,2025-04-30,2025-04-30,Low priority
-C0064,SME 0064 SAS,Logistics,IT,low,1,20,counterparty_concentration,2025-04-30,2025-04-30,Low priority
-C0072,SME 0072 SAS,Consulting,ES,low,1,20,frequency_spike,2025-04-23,2025-04-23,Low priority
-C0097,SME 0097 SAS,E-commerce,BE,low,1,20,frequency_spike,2025-03-29,2025-03-29,Low priority
-C0102,SME 0102 SAS,IT Services,FR,low,1,20,counterparty_concentration,2025-04-30,2025-04-30,Low priority
+C0062,SME 0062 SAS,E-commerce,FR,high,3,45,"amount_outlier,counterparty_concentration",2025-03-14,2025-04-30,Medium priority
+C0061,SME 0061 SAS,E-commerce,PT,low,2,40,"dormant_to_active,frequency_spike",2025-04-07,2025-04-07,Medium priority
+C0054,SME 0054 SAS,Real Estate,IT,low,3,25,amount_outlier,2025-03-11,2025-04-05,Low priority
+C0107,SME 0107 SAS,Construction,FR,medium,2,25,amount_outlier,2025-03-14,2025-04-05,Low priority
+C0012,SME 0012 SAS,E-commerce,NL,low,1,25,amount_outlier,2025-03-12,2025-03-12,Low priority
+C0013,SME 0013 SAS,Consulting,PT,medium,1,25,amount_outlier,2025-04-02,2025-04-02,Low priority
+C0026,SME 0026 SAS,Real Estate,NL,low,1,25,amount_outlier,2025-03-05,2025-03-05,Low priority
+C0044,SME 0044 SAS,Real Estate,IT,low,1,25,amount_outlier,2025-04-06,2025-04-06,Low priority
+C0108,SME 0108 SAS,Real Estate,DE,low,1,25,amount_outlier,2025-02-13,2025-02-13,Low priority
+C0110,SME 0110 SAS,Construction,FR,low,1,25,amount_outlier,2025-04-03,2025-04-03,Low priority
+C0019,SME 0019 SAS,E-commerce,BE,low,1,20,counterparty_concentration,2025-04-30,2025-04-30,Low priority
+C0032,SME 0032 SAS,Retail,BE,medium,1,20,frequency_spike,2025-04-08,2025-04-08,Low priority
+C0059,SME 0059 SAS,Real Estate,ES,low,1,20,frequency_spike,2025-04-07,2025-04-07,Low priority
+C0066,SME 0066 SAS,Consulting,FR,medium,1,20,dormant_to_active,2025-04-21,2025-04-21,Low priority
+C0071,SME 0071 SAS,Consulting,ES,low,1,20,counterparty_concentration,2025-04-30,2025-04-30,Low priority
+C0096,SME 0096 SAS,Retail,PT,low,1,20,dormant_to_active,2025-04-23,2025-04-23,Low priority
+C0113,SME 0113 SAS,Real Estate,BE,low,1,20,frequency_spike,2025-04-23,2025-04-23,Low priority
+C0025,SME 0025 SAS,IT Services,DE,low,3,15,repeated_failed_payments,2025-03-28,2025-03-30,Low priority
+C0118,SME 0118 SAS,Logistics,BE,low,3,15,repeated_failed_payments,2025-04-16,2025-04-18,Low priority
+C0077,SME 0077 SAS,Construction,NL,low,2,15,repeated_failed_payments,2025-03-30,2025-03-31,Low priority

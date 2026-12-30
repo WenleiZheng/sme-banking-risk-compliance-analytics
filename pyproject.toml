@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length = 100
+extend-exclude = ["outputs"]
+
+[tool.ruff.lint]
+ignore = ["E501"]  # long HTML and data-generation lines
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

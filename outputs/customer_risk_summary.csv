@@ -1,121 +1,121 @@
 customer_id,company_name,industry,country,risk_tier,transaction_count,outbound_amount,alert_count,total_risk_score,investigation_priority
-C0088,SME 0088 SAS,E-commerce,IT,low,58,122724.37,2,50,Medium priority
-C0110,SME 0110 SAS,Construction,FR,low,29,32060.61,3,45,Medium priority
-C0055,SME 0055 SAS,Construction,PT,medium,28,24718.72,3,45,Medium priority
-C0018,SME 0018 SAS,Retail,BE,low,59,17921.32,3,45,Medium priority
-C0048,SME 0048 SAS,Retail,DE,low,46,36997.4,2,40,Medium priority
-C0005,SME 0005 SAS,Real Estate,NL,low,60,180494.74,1,25,Low priority
-C0035,SME 0035 SAS,Construction,ES,medium,35,140815.26,1,25,Low priority
-C0045,SME 0045 SAS,Real Estate,IT,low,69,102821.17,1,25,Low priority
-C0051,SME 0051 SAS,Real Estate,IT,low,33,92286.66,1,25,Low priority
-C0026,SME 0026 SAS,Real Estate,NL,low,35,80252.17,1,25,Low priority
-C0043,SME 0043 SAS,Logistics,DE,medium,48,78784.72,1,25,Low priority
-C0036,SME 0036 SAS,Construction,NL,high,36,72819.52,1,25,Low priority
-C0107,SME 0107 SAS,Construction,FR,medium,38,51350.95,1,25,Low priority
-C0007,SME 0007 SAS,E-commerce,BE,low,19,119712.66,1,20,Low priority
-C0021,SME 0021 SAS,E-commerce,NL,low,47,109883.28,1,20,Low priority
-C0102,SME 0102 SAS,IT Services,FR,low,43,102694.42,1,20,Low priority
-C0064,SME 0064 SAS,Logistics,IT,low,37,90727.82,1,20,Low priority
-C0072,SME 0072 SAS,Consulting,ES,low,19,56086.09,1,20,Low priority
-C0012,SME 0012 SAS,E-commerce,NL,low,62,52277.32,1,20,Low priority
-C0097,SME 0097 SAS,E-commerce,BE,low,57,43344.66,1,20,Low priority
-C0006,SME 0006 SAS,Construction,PT,medium,71,136867.31,0,0,No alert
-C0059,SME 0059 SAS,Real Estate,ES,low,64,130314.58,0,0,No alert
-C0117,SME 0117 SAS,Real Estate,DE,low,47,116351.04,0,0,No alert
-C0013,SME 0013 SAS,Consulting,PT,medium,60,70478.03,0,0,No alert
-C0057,SME 0057 SAS,Real Estate,ES,low,35,68910.79,0,0,No alert
-C0115,SME 0115 SAS,Real Estate,LU,medium,21,67327.79,0,0,No alert
-C0030,SME 0030 SAS,Construction,DE,high,32,67028.89,0,0,No alert
-C0050,SME 0050 SAS,Real Estate,ES,low,36,66037.39,0,0,No alert
-C0119,SME 0119 SAS,Construction,IT,low,42,64289.27,0,0,No alert
-C0044,SME 0044 SAS,Real Estate,IT,low,39,60409.48,0,0,No alert
-C0023,SME 0023 SAS,Construction,LU,high,29,58470.01,0,0,No alert
-C0037,SME 0037 SAS,IT Services,IT,medium,34,57682.01,0,0,No alert
-C0098,SME 0098 SAS,Logistics,BE,low,58,56970.26,0,0,No alert
-C0054,SME 0054 SAS,Real Estate,IT,low,23,54387.48,0,0,No alert
-C0113,SME 0113 SAS,Real Estate,BE,low,27,53961.59,0,0,No alert
-C0029,SME 0029 SAS,Real Estate,FR,low,8,45961.0,0,0,No alert
-C0080,SME 0080 SAS,Construction,PT,low,36,45922.35,0,0,No alert
-C0060,SME 0060 SAS,Consulting,ES,high,44,45562.65,0,0,No alert
-C0011,SME 0011 SAS,Logistics,IT,low,37,43321.03,0,0,No alert
-C0091,SME 0091 SAS,Logistics,FR,low,57,42668.46,0,0,No alert
-C0025,SME 0025 SAS,IT Services,DE,low,41,41093.46,0,0,No alert
-C0078,SME 0078 SAS,IT Services,FR,medium,42,40805.32,0,0,No alert
-C0063,SME 0063 SAS,Logistics,NL,low,36,36959.24,0,0,No alert
-C0038,SME 0038 SAS,E-commerce,NL,medium,51,36799.2,0,0,No alert
-C0108,SME 0108 SAS,Real Estate,DE,low,23,36708.62,0,0,No alert
-C0022,SME 0022 SAS,IT Services,BE,low,44,36407.45,0,0,No alert
-C0081,SME 0081 SAS,Logistics,FR,low,29,36304.75,0,0,No alert
-C0069,SME 0069 SAS,E-commerce,BE,medium,56,36248.73,0,0,No alert
-C0024,SME 0024 SAS,Consulting,ES,medium,43,35164.14,0,0,No alert
-C0008,SME 0008 SAS,Consulting,BE,low,32,34818.08,0,0,No alert
-C0077,SME 0077 SAS,Construction,NL,low,24,33838.11,0,0,No alert
-C0086,SME 0086 SAS,Consulting,PT,low,39,32813.07,0,0,No alert
-C0039,SME 0039 SAS,Logistics,LU,high,21,32534.43,0,0,No alert
-C0014,SME 0014 SAS,Logistics,ES,low,21,32371.65,0,0,No alert
-C0062,SME 0062 SAS,E-commerce,FR,high,43,31380.32,0,0,No alert
-C0020,SME 0020 SAS,IT Services,LU,low,21,29090.74,0,0,No alert
-C0103,SME 0103 SAS,IT Services,BE,low,43,28919.93,0,0,No alert
-C0089,SME 0089 SAS,IT Services,BE,low,49,28847.31,0,0,No alert
-C0094,SME 0094 SAS,Logistics,BE,low,21,28636.55,0,0,No alert
-C0067,SME 0067 SAS,Consulting,DE,low,41,26991.57,0,0,No alert
-C0052,SME 0052 SAS,Consulting,FR,low,43,26374.78,0,0,No alert
-C0087,SME 0087 SAS,E-commerce,IT,medium,47,26265.6,0,0,No alert
-C0047,SME 0047 SAS,Logistics,PT,low,24,26010.77,0,0,No alert
-C0085,SME 0085 SAS,Logistics,PT,low,24,25333.95,0,0,No alert
-C0040,SME 0040 SAS,E-commerce,IT,low,45,25285.57,0,0,No alert
-C0046,SME 0046 SAS,E-commerce,DE,medium,43,25273.97,0,0,No alert
-C0066,SME 0066 SAS,Consulting,FR,medium,29,25033.52,0,0,No alert
-C0079,SME 0079 SAS,Construction,FR,low,23,24896.73,0,0,No alert
-C0010,SME 0010 SAS,IT Services,DE,low,38,24208.34,0,0,No alert
-C0002,SME 0002 SAS,Consulting,DE,low,23,23732.89,0,0,No alert
-C0120,SME 0120 SAS,E-commerce,DE,medium,43,23693.13,0,0,No alert
-C0031,SME 0031 SAS,E-commerce,ES,low,64,23564.16,0,0,No alert
-C0101,SME 0101 SAS,IT Services,ES,low,29,23541.1,0,0,No alert
-C0095,SME 0095 SAS,Consulting,PT,low,31,23267.59,0,0,No alert
-C0056,SME 0056 SAS,Restaurant,LU,high,49,22895.98,0,0,No alert
-C0061,SME 0061 SAS,E-commerce,PT,low,26,21009.42,0,0,No alert
-C0084,SME 0084 SAS,Construction,PT,medium,15,20897.99,0,0,No alert
-C0049,SME 0049 SAS,Logistics,DE,low,18,19456.25,0,0,No alert
-C0106,SME 0106 SAS,E-commerce,NL,medium,21,18966.35,0,0,No alert
-C0118,SME 0118 SAS,Logistics,BE,low,22,18914.15,0,0,No alert
-C0034,SME 0034 SAS,Consulting,DE,low,24,18410.2,0,0,No alert
-C0016,SME 0016 SAS,E-commerce,ES,low,43,17965.82,0,0,No alert
-C0096,SME 0096 SAS,Retail,PT,low,37,17353.52,0,0,No alert
-C0033,SME 0033 SAS,Logistics,NL,low,19,17342.47,0,0,No alert
-C0083,SME 0083 SAS,IT Services,ES,medium,22,17106.95,0,0,No alert
-C0028,SME 0028 SAS,Logistics,DE,medium,19,16222.65,0,0,No alert
-C0105,SME 0105 SAS,Restaurant,BE,low,56,15812.67,0,0,No alert
-C0104,SME 0104 SAS,E-commerce,LU,low,30,15651.4,0,0,No alert
-C0093,SME 0093 SAS,Restaurant,FR,high,26,15315.77,0,0,No alert
-C0114,SME 0114 SAS,IT Services,LU,low,26,14944.24,0,0,No alert
-C0071,SME 0071 SAS,Consulting,ES,low,23,13275.64,0,0,No alert
-C0053,SME 0053 SAS,Consulting,IT,medium,11,13135.62,0,0,No alert
-C0009,SME 0009 SAS,Retail,LU,low,29,12330.48,0,0,No alert
-C0041,SME 0041 SAS,E-commerce,IT,low,25,12236.2,0,0,No alert
-C0109,SME 0109 SAS,E-commerce,PT,low,28,12012.02,0,0,No alert
-C0058,SME 0058 SAS,Retail,FR,low,45,11884.58,0,0,No alert
-C0082,SME 0082 SAS,E-commerce,DE,low,21,11243.61,0,0,No alert
-C0017,SME 0017 SAS,E-commerce,BE,low,31,10306.28,0,0,No alert
-C0076,SME 0076 SAS,Restaurant,FR,low,32,9592.15,0,0,No alert
-C0032,SME 0032 SAS,Retail,BE,medium,27,9538.61,0,0,No alert
-C0092,SME 0092 SAS,Restaurant,ES,medium,33,9386.46,0,0,No alert
-C0099,SME 0099 SAS,Restaurant,NL,medium,39,9152.59,0,0,No alert
-C0111,SME 0111 SAS,E-commerce,ES,medium,21,8160.23,0,0,No alert
-C0068,SME 0068 SAS,Restaurant,ES,low,35,8115.52,0,0,No alert
-C0065,SME 0065 SAS,Restaurant,LU,low,30,7751.71,0,0,No alert
-C0074,SME 0074 SAS,Restaurant,LU,medium,27,7369.2,0,0,No alert
-C0073,SME 0073 SAS,E-commerce,BE,low,15,7188.29,0,0,No alert
-C0001,SME 0001 SAS,Retail,NL,low,27,6642.39,0,0,No alert
-C0075,SME 0075 SAS,Retail,DE,medium,18,6596.37,0,0,No alert
-C0116,SME 0116 SAS,Restaurant,LU,medium,23,6404.86,0,0,No alert
-C0015,SME 0015 SAS,Restaurant,DE,low,29,6216.59,0,0,No alert
-C0070,SME 0070 SAS,Restaurant,FR,low,27,6112.46,0,0,No alert
-C0042,SME 0042 SAS,Retail,IT,low,20,5389.04,0,0,No alert
-C0027,SME 0027 SAS,Retail,DE,medium,15,5140.44,0,0,No alert
-C0003,SME 0003 SAS,Retail,DE,low,12,5059.45,0,0,No alert
-C0090,SME 0090 SAS,Restaurant,BE,medium,15,4852.94,0,0,No alert
-C0112,SME 0112 SAS,E-commerce,DE,low,17,4394.24,0,0,No alert
-C0100,SME 0100 SAS,Restaurant,ES,low,20,3745.11,0,0,No alert
-C0004,SME 0004 SAS,Retail,IT,low,14,3401.52,0,0,No alert
-C0019,SME 0019 SAS,E-commerce,BE,low,6,1569.83,0,0,No alert
+C0062,SME 0062 SAS,E-commerce,FR,high,40,111363.12,3,45,Medium priority
+C0061,SME 0061 SAS,E-commerce,PT,low,42,38253.16,2,40,Medium priority
+C0054,SME 0054 SAS,Real Estate,IT,low,41,206462.32,3,25,Low priority
+C0107,SME 0107 SAS,Construction,FR,medium,21,148108.63,2,25,Low priority
+C0026,SME 0026 SAS,Real Estate,NL,low,33,89822.95,1,25,Low priority
+C0044,SME 0044 SAS,Real Estate,IT,low,22,70689.45,1,25,Low priority
+C0108,SME 0108 SAS,Real Estate,DE,low,37,60118.7,1,25,Low priority
+C0110,SME 0110 SAS,Construction,FR,low,37,60050.98,1,25,Low priority
+C0013,SME 0013 SAS,Consulting,PT,medium,43,53916.79,1,25,Low priority
+C0012,SME 0012 SAS,E-commerce,NL,low,50,32895.21,1,25,Low priority
+C0019,SME 0019 SAS,E-commerce,BE,low,61,117784.74,1,20,Low priority
+C0071,SME 0071 SAS,Consulting,ES,low,34,99830.3,1,20,Low priority
+C0113,SME 0113 SAS,Real Estate,BE,low,15,73375.0,1,20,Low priority
+C0066,SME 0066 SAS,Consulting,FR,medium,18,60821.92,1,20,Low priority
+C0059,SME 0059 SAS,Real Estate,ES,low,43,57040.83,1,20,Low priority
+C0096,SME 0096 SAS,Retail,PT,low,21,41244.97,1,20,Low priority
+C0032,SME 0032 SAS,Retail,BE,medium,47,36486.15,1,20,Low priority
+C0025,SME 0025 SAS,IT Services,DE,low,64,39556.19,3,15,Low priority
+C0077,SME 0077 SAS,Construction,NL,low,33,38928.78,2,15,Low priority
+C0118,SME 0118 SAS,Logistics,BE,low,25,7360.36,3,15,Low priority
+C0050,SME 0050 SAS,Real Estate,ES,low,69,180650.2,0,0,No alert
+C0045,SME 0045 SAS,Real Estate,IT,low,52,116042.45,0,0,No alert
+C0115,SME 0115 SAS,Real Estate,LU,medium,38,103538.68,0,0,No alert
+C0005,SME 0005 SAS,Real Estate,NL,low,27,76848.75,0,0,No alert
+C0039,SME 0039 SAS,Logistics,LU,high,40,70313.46,0,0,No alert
+C0055,SME 0055 SAS,Construction,PT,medium,38,66865.67,0,0,No alert
+C0119,SME 0119 SAS,Construction,IT,low,52,66693.55,0,0,No alert
+C0014,SME 0014 SAS,Logistics,ES,low,54,65815.97,0,0,No alert
+C0036,SME 0036 SAS,Construction,NL,high,36,65417.32,0,0,No alert
+C0006,SME 0006 SAS,Construction,PT,medium,34,63845.51,0,0,No alert
+C0084,SME 0084 SAS,Construction,PT,medium,32,63540.61,0,0,No alert
+C0057,SME 0057 SAS,Real Estate,ES,low,23,59829.01,0,0,No alert
+C0051,SME 0051 SAS,Real Estate,IT,low,31,57382.97,0,0,No alert
+C0037,SME 0037 SAS,IT Services,IT,medium,39,50750.28,0,0,No alert
+C0043,SME 0043 SAS,Logistics,DE,medium,37,49786.95,0,0,No alert
+C0117,SME 0117 SAS,Real Estate,DE,low,14,47602.6,0,0,No alert
+C0089,SME 0089 SAS,IT Services,BE,low,57,46634.05,0,0,No alert
+C0079,SME 0079 SAS,Construction,FR,low,21,45231.42,0,0,No alert
+C0049,SME 0049 SAS,Logistics,DE,low,37,44770.33,0,0,No alert
+C0023,SME 0023 SAS,Construction,LU,high,19,43249.03,0,0,No alert
+C0060,SME 0060 SAS,Consulting,ES,high,31,38962.48,0,0,No alert
+C0022,SME 0022 SAS,IT Services,BE,low,42,38169.61,0,0,No alert
+C0094,SME 0094 SAS,Logistics,BE,low,45,38127.63,0,0,No alert
+C0064,SME 0064 SAS,Logistics,IT,low,29,36744.9,0,0,No alert
+C0052,SME 0052 SAS,Consulting,FR,low,42,35073.88,0,0,No alert
+C0081,SME 0081 SAS,Logistics,FR,low,33,35058.27,0,0,No alert
+C0103,SME 0103 SAS,IT Services,BE,low,42,33588.59,0,0,No alert
+C0083,SME 0083 SAS,IT Services,ES,medium,25,32944.4,0,0,No alert
+C0035,SME 0035 SAS,Construction,ES,medium,20,30381.12,0,0,No alert
+C0033,SME 0033 SAS,Logistics,NL,low,31,30001.66,0,0,No alert
+C0114,SME 0114 SAS,IT Services,LU,low,39,28391.53,0,0,No alert
+C0053,SME 0053 SAS,Consulting,IT,medium,30,28193.69,0,0,No alert
+C0063,SME 0063 SAS,Logistics,NL,low,25,27708.97,0,0,No alert
+C0007,SME 0007 SAS,E-commerce,BE,low,43,24668.17,0,0,No alert
+C0098,SME 0098 SAS,Logistics,BE,low,26,24544.04,0,0,No alert
+C0029,SME 0029 SAS,Real Estate,FR,low,12,24086.92,0,0,No alert
+C0042,SME 0042 SAS,Retail,IT,low,39,23384.51,0,0,No alert
+C0008,SME 0008 SAS,Consulting,BE,low,22,23335.86,0,0,No alert
+C0120,SME 0120 SAS,E-commerce,DE,medium,28,22648.56,0,0,No alert
+C0024,SME 0024 SAS,Consulting,ES,medium,23,22626.11,0,0,No alert
+C0069,SME 0069 SAS,E-commerce,BE,medium,37,22491.13,0,0,No alert
+C0002,SME 0002 SAS,Consulting,DE,low,18,22456.07,0,0,No alert
+C0073,SME 0073 SAS,E-commerce,BE,low,45,22228.2,0,0,No alert
+C0085,SME 0085 SAS,Logistics,PT,low,29,22150.06,0,0,No alert
+C0101,SME 0101 SAS,IT Services,ES,low,26,22109.85,0,0,No alert
+C0031,SME 0031 SAS,E-commerce,ES,low,70,21646.27,0,0,No alert
+C0040,SME 0040 SAS,E-commerce,IT,low,48,21268.12,0,0,No alert
+C0106,SME 0106 SAS,E-commerce,NL,medium,38,21182.09,0,0,No alert
+C0102,SME 0102 SAS,IT Services,FR,low,24,21166.21,0,0,No alert
+C0082,SME 0082 SAS,E-commerce,DE,low,43,20949.35,0,0,No alert
+C0046,SME 0046 SAS,E-commerce,DE,medium,50,20861.07,0,0,No alert
+C0088,SME 0088 SAS,E-commerce,IT,low,40,19723.85,0,0,No alert
+C0111,SME 0111 SAS,E-commerce,ES,medium,32,19616.96,0,0,No alert
+C0010,SME 0010 SAS,IT Services,DE,low,17,19480.26,0,0,No alert
+C0028,SME 0028 SAS,Logistics,DE,medium,19,18837.15,0,0,No alert
+C0091,SME 0091 SAS,Logistics,FR,low,27,18194.31,0,0,No alert
+C0021,SME 0021 SAS,E-commerce,NL,low,26,17830.71,0,0,No alert
+C0038,SME 0038 SAS,E-commerce,NL,medium,22,17517.34,0,0,No alert
+C0016,SME 0016 SAS,E-commerce,ES,low,28,16601.3,0,0,No alert
+C0009,SME 0009 SAS,Retail,LU,low,36,16584.77,0,0,No alert
+C0047,SME 0047 SAS,Logistics,PT,low,34,16086.05,0,0,No alert
+C0030,SME 0030 SAS,Construction,DE,high,16,16011.5,0,0,No alert
+C0099,SME 0099 SAS,Restaurant,NL,medium,43,15590.38,0,0,No alert
+C0095,SME 0095 SAS,Consulting,PT,low,25,15455.59,0,0,No alert
+C0011,SME 0011 SAS,Logistics,IT,low,20,15339.36,0,0,No alert
+C0067,SME 0067 SAS,Consulting,DE,low,26,15189.16,0,0,No alert
+C0086,SME 0086 SAS,Consulting,PT,low,18,14393.41,0,0,No alert
+C0034,SME 0034 SAS,Consulting,DE,low,20,13900.44,0,0,No alert
+C0058,SME 0058 SAS,Retail,FR,low,48,13776.39,0,0,No alert
+C0116,SME 0116 SAS,Restaurant,LU,medium,43,13116.87,0,0,No alert
+C0093,SME 0093 SAS,Restaurant,FR,high,38,12863.53,0,0,No alert
+C0004,SME 0004 SAS,Retail,IT,low,27,12797.6,0,0,No alert
+C0072,SME 0072 SAS,Consulting,ES,low,13,12576.94,0,0,No alert
+C0109,SME 0109 SAS,E-commerce,PT,low,27,12326.87,0,0,No alert
+C0003,SME 0003 SAS,Retail,DE,low,33,12020.32,0,0,No alert
+C0056,SME 0056 SAS,Restaurant,LU,high,30,10937.62,0,0,No alert
+C0017,SME 0017 SAS,E-commerce,BE,low,17,10754.93,0,0,No alert
+C0105,SME 0105 SAS,Restaurant,BE,low,43,10316.22,0,0,No alert
+C0080,SME 0080 SAS,Construction,PT,low,8,10205.32,0,0,No alert
+C0075,SME 0075 SAS,Retail,DE,medium,32,9243.47,0,0,No alert
+C0092,SME 0092 SAS,Restaurant,ES,medium,42,8913.6,0,0,No alert
+C0020,SME 0020 SAS,IT Services,LU,low,17,8754.14,0,0,No alert
+C0074,SME 0074 SAS,Restaurant,LU,medium,35,8386.15,0,0,No alert
+C0076,SME 0076 SAS,Restaurant,FR,low,29,8082.14,0,0,No alert
+C0041,SME 0041 SAS,E-commerce,IT,low,10,8029.73,0,0,No alert
+C0015,SME 0015 SAS,Restaurant,DE,low,30,7944.95,0,0,No alert
+C0018,SME 0018 SAS,Retail,BE,low,36,7899.78,0,0,No alert
+C0090,SME 0090 SAS,Restaurant,BE,medium,36,7649.87,0,0,No alert
+C0027,SME 0027 SAS,Retail,DE,medium,19,7607.97,0,0,No alert
+C0001,SME 0001 SAS,Retail,NL,low,23,7558.83,0,0,No alert
+C0078,SME 0078 SAS,IT Services,FR,medium,17,7130.05,0,0,No alert
+C0068,SME 0068 SAS,Restaurant,ES,low,22,6758.1,0,0,No alert
+C0112,SME 0112 SAS,E-commerce,DE,low,9,6524.39,0,0,No alert
+C0048,SME 0048 SAS,Retail,DE,low,17,6000.2,0,0,No alert
+C0087,SME 0087 SAS,E-commerce,IT,medium,15,5607.78,0,0,No alert
+C0104,SME 0104 SAS,E-commerce,LU,low,12,5433.5,0,0,No alert
+C0100,SME 0100 SAS,Restaurant,ES,low,15,4117.28,0,0,No alert
+C0070,SME 0070 SAS,Restaurant,FR,low,23,3655.48,0,0,No alert
+C0065,SME 0065 SAS,Restaurant,LU,low,14,3372.05,0,0,No alert
+C0097,SME 0097 SAS,E-commerce,BE,low,11,2898.44,0,0,No alert
