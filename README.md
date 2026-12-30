@@ -25,8 +25,9 @@ planted customers per rule ([outputs/evaluation.json](outputs/evaluation.json)):
 Recall mostly confirms that the rules are implemented as intended, since the same author wrote the
 planted patterns. Precision is the more informative column. The amount rule is noisy because
 payment amounts are generated log-normally, and a mean plus three standard deviations threshold on a
-long-tailed distribution is crossed by ordinary payments. The frequency rule's false positives
-include the burst planted for the dormant scenario, which is unusual but counted against it.
+long-tailed distribution is crossed by ordinary payments. All 81 false positives of the frequency
+rule are bursts planted for the dormant scenario: they are genuine spikes, counted against it
+because labels are per rule.
 
 ## How it works
 
