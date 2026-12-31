@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import html
 from collections import Counter, defaultdict
+from datetime import date, timedelta
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -96,9 +97,12 @@ def horizontal_bars(
 
 def timeline_chart(alerts: list[dict[str, str]]) -> str:
     counts = Counter(row["transaction_date"] for row in alerts)
-    points = sorted(counts.items(), key=lambda x: x[0])
-    if not points:
+    if not counts:
         return ""
+    first, last = date.fromisoformat(min(counts)), date.fromisoformat(max(counts))
+    # One point per calendar day, so the x-axis is time and days without alerts show as zero.
+    days = [str(first + timedelta(days=i)) for i in range((last - first).days + 1)]
+    points = [(day, counts[day]) for day in days]
 
     width = 720
     height = 220
@@ -116,8 +120,9 @@ def timeline_chart(alerts: list[dict[str, str]]) -> str:
 
     polyline = " ".join(f"{x:.1f},{y:.1f}" for x, y, _ in coords)
     circles = "".join(
-        f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4"><title>{count} alerts</title></circle>'
-        for x, y, count in coords
+        f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4"><title>{day}: {count} alerts</title></circle>'
+        for (day, _), (x, y, count) in zip(points, coords)
+        if count
     )
     area = f"{pad_x},{height-pad_y} {polyline} {width-pad_x},{height-pad_y}"
     start_label = points[0][0]
@@ -713,7 +718,7 @@ def main() -> None:
           <p>Customer-level aggregation of alerts, scores, business profile, and review priority</p>
         </div>
       </div>
-      {table(cases, ["customer_id", "company_name", "industry", "country", "risk_tier", "alert_count", "total_risk_score", "alert_types", "investigation_priority"], limit=18)}
+      {table(cases, ["customer_id", "company_name", "industry", "country", "risk_tier", "alert_count", "total_risk_score", "alert_types", "investigation_priority"])}
     </section>
 
     <section class="panel full">

@@ -53,7 +53,9 @@ flowchart LR
 ```
 
 Each rule scores points once per customer (15 to 25). A total of 60 or more is high priority, 35 to
-59 medium, below that low. Sample outputs for seed 42 are committed in [outputs/](outputs); open
+59 medium, below that low. High priority almost never occurs: no case on seed 42, 2 cases across the 50
+evaluation datasets, and 60 cases across seeds 0 to 999 (57 of those datasets have at least one). In
+practice the queue is medium and low. Sample outputs for seed 42 are committed in [outputs/](outputs); open
 `outputs/dashboard.html` in a browser. Table definitions are in
 [docs/data_dictionary.md](docs/data_dictionary.md).
 
