@@ -5,7 +5,7 @@ import sqlite3
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "data" / "qonto_risk_demo.db"
+DB_PATH = BASE_DIR / "data" / "risk_demo.db"
 SQL_PATH = BASE_DIR / "risk_queries.sql"
 OUTPUT_DIR = BASE_DIR / "outputs"
 

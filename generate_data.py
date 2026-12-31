@@ -9,7 +9,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
-DB_PATH = DATA_DIR / "qonto_risk_demo.db"
+DB_PATH = DATA_DIR / "risk_demo.db"
 
 DEFAULT_SEED = 42
 START = date(2025, 1, 1)
